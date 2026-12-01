@@ -1,0 +1,104 @@
+[project]
+name = "appel-offre"
+version = "0.1.0"
+description = "Veille des appels d'offres publics français — filtres hybrides, alertes, évaluation"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    # API
+    "fastapi>=0.165",
+    "uvicorn[standard]>=0.35",
+    "pydantic>=2.12",
+    "pydantic-settings>=2.16",
+    # DB
+    "sqlalchemy>=2.1",
+    "alembic>=1.20",
+    "psycopg[binary]>=3.2",
+    "pgvector>=0.3.6,<0.4",
+    # Agents / LLM
+    "pydantic-ai-slim[openrouter]>=2.74",
+    "pydantic-evals>=2.74",
+    "langchain>=1.5",
+    "langchain-openrouter>=0.3",
+    "langchain-postgres>=0.0.16",
+    "langgraph>=1.2",
+    "langsmith>=0.16",
+    "opentelemetry-exporter-otlp>=1.38",
+    # HTTP / ops
+    "httpx>=0.28",
+    "tenacity>=9",
+    "structlog>=26",
+    "python-dotenv>=1.1",
+    # Emails / validation
+    "jinja2>=3.1",
+    "email-validator>=2.3",
+    "aiosmtplib>=4",
+]
+
+[project.optional-dependencies]
+# Embeddings locaux : installer avec `uv sync --extra ml`.
+# Le modèle bge-m3 (~2,2 Go) est téléchargé au premier usage, pas à l'installation.
+ml = [
+    "langchain-huggingface>=1.3",
+    "sentence-transformers>=5",
+    # Déclaré directement pour que uv applique la source CPU (les sources
+    # ne s'appliquent pas aux dépendances transitives).
+    "torch>=2.5",
+]
+
+[[tool.uv.index]]
+# Roue CPU uniquement : évite ~2,5 Go de libs CUDA inutiles en dev.
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[dependency-groups]
+dev = [
+    "pytest>=8.4",
+    "pytest-asyncio>=1.0",
+    "pytest-cov>=7",
+    "respx>=0.22",
+    "ruff>=0.14",
+    "mypy>=1.18",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+ignore = ["B008"] # Depends() dans les signatures FastAPI
+
+[tool.ruff.lint.per-file-ignores]
+"migrations/versions/*" = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+plugins = ["pydantic.mypy"]
+exclude = ["migrations/versions/"]
+
+[[tool.mypy.overrides]]
+module = ["sentence_transformers.*", "langchain_huggingface.*", "pgvector.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+    "integration: nécessite une base Postgres (DATABASE_URL)",
+]
