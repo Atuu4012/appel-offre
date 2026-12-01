@@ -1,0 +1,85 @@
+{
+  "start": "2026-09-02",
+  "end": "2026-12-01",
+  "days": 90,
+  "records": 29717,
+  "errors": [],
+  "day_errors": [],
+  "families": {
+    "DIVERS": {
+      "total": 37,
+      "errors": 0,
+      "description_pct": 27.0,
+      "cpv_pct": 91.9,
+      "amount_pct": 8.1,
+      "lots_pct": 10.8,
+      "nuts_pct": 0.0,
+      "defense": 0,
+      "lots_without_number": 0,
+      "duplicate_lot_numbers": 0,
+      "schemas": {
+        "legacy": 37
+      }
+    },
+    "DSP": {
+      "total": 87,
+      "errors": 0,
+      "description_pct": 78.2,
+      "cpv_pct": 100.0,
+      "amount_pct": 43.7,
+      "lots_pct": 78.2,
+      "nuts_pct": 87.4,
+      "defense": 0,
+      "lots_without_number": 66,
+      "duplicate_lot_numbers": 0,
+      "schemas": {
+        "legacy": 87
+      }
+    },
+    "FNS": {
+      "total": 10206,
+      "errors": 0,
+      "description_pct": 83.4,
+      "cpv_pct": 95.0,
+      "amount_pct": 25.2,
+      "lots_pct": 27.5,
+      "nuts_pct": 0.0,
+      "defense": 0,
+      "lots_without_number": 4715,
+      "duplicate_lot_numbers": 0,
+      "schemas": {
+        "legacy": 10206
+      }
+    },
+    "JOUE": {
+      "total": 17487,
+      "errors": 0,
+      "description_pct": 100.0,
+      "cpv_pct": 100.0,
+      "amount_pct": 64.6,
+      "lots_pct": 100.0,
+      "nuts_pct": 79.7,
+      "defense": 35,
+      "lots_without_number": 3290,
+      "duplicate_lot_numbers": 0,
+      "schemas": {
+        "eforms": 17487
+      }
+    },
+    "MAPA": {
+      "total": 1900,
+      "errors": 0,
+      "description_pct": 79.5,
+      "cpv_pct": 6.3,
+      "amount_pct": 8.6,
+      "lots_pct": 18.2,
+      "nuts_pct": 0.0,
+      "defense": 0,
+      "lots_without_number": 1,
+      "duplicate_lot_numbers": 0,
+      "schemas": {
+        "legacy": 1900
+      }
+    }
+  }
+}
